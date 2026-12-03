@@ -1,0 +1,16 @@
+{
+  // Used only by the esbuild build, which type-checks without emitting. It must
+  // not write the .tsbuildinfo that `tsc --build` reads, or the typecheck target
+  // treats the app as up to date and can miss type errors.
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+    "tsBuildInfoFile": null
+  },
+  // Repeated because Nx resolves inherited globs from the wrong folder.
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.spec.ts"]
+}
